@@ -106,9 +106,9 @@ function viewHome(){const now=NOW(),snap=E.snapshot(visible(),now);const att=att
    :(()=>{const a=att.length,o=snap.overdue,q=snap.approaching;
    return `The football sector is ${snap.pct}% complete. ${a===0?"Nothing needs you":`<em>${a} ${a===1?"matter needs":"matters need"}</em> you`}, ${o===0?"nothing is":o===1?"1 item is":o+" items are"} overdue and ${q===0?"nothing falls":q===1?"1 item falls":q+" items fall"} due this week.`})();
   const vis=visible(),started=vis.some(r=>E.status(r,now)!=="Not Started");
-  if(!started&&vis.length){const first=vis.slice().sort((a,b)=>E.t(E.due(a))-E.t(E.due(b)))[0],n=vis.length;
-   lead=AR()?`قطاع كرة القدم في مرحلة الانطلاق: <em>${n} ${n<=10?"متطلبات جاهزة":"متطلباً جاهزاً"}</em> للبدء، ولم يبدأ أي منها بعد. أول موعد نهائي ${fmt(E.due(first),true)} (${first.ref}).`
-    :`The football sector is at kick-off: <em>${n} requirements</em> are ready to start and none has begun yet. The first deadline is ${fmt(E.due(first),true)} (${first.ref}).`}
+  if(!started&&vis.length){const first=vis.filter(r=>E.due(r)).sort((a,b)=>E.t(E.due(a))-E.t(E.due(b)))[0],n=vis.length;
+   lead=AR()?`قطاع كرة القدم في مرحلة الانطلاق: <em>${n} ${n<=10?"متطلبات جاهزة":"متطلباً جاهزاً"}</em> للبدء، ولم يبدأ أي منها بعد. أول موعد نهائي ${first?fmt(E.due(first),true)+" ("+first.ref+")":"لم يُحدد بعد"}.`
+    :`The football sector is at kick-off: <em>${n} requirements</em> are ready to start and none has begun yet. The first deadline is ${first?fmt(E.due(first),true)+" ("+first.ref+")":"not set yet"}.`}
   const rs=E.responseStats(R);
   const k=[["active",snap.active,""],["completed",snap.done,""],["overdue",snap.overdue,snap.overdue?"hot":""],["approaching",snap.approaching,""],["awaitingDept",snap.awaitingDept,""],["awaitingApproval",snap.awaitingApproval,""],["critical",snap.critical,snap.critical?"hot":""],["outstandingDecisions",dec.length,dec.length?"hot":""]];
   const hr=new Date().getHours(),nm={FP:{en:"Tareem",ar:"تريم"}}[S.role];const rn=nm?L(nm):roleName(S.role);
@@ -147,12 +147,12 @@ function insights(snap,dec,rs){const now=NOW(),out=[],open=visible().filter(r=>!
   const fast=Object.entries(rs).filter(([k,v])=>v.avg!=null).sort((a,b)=>a[1].avg-b[1].avg)[0];
   if(fast)out.push(item("#matrix","best","#00804A",AR()?`${dshort(fast[0])} الأسرع استجابة`:`${dshort(fast[0])} responds fastest`,AR()?`متوسط الاستجابة ${arDays(fast[1].avg)}`:`${fast[1].avg}-day average response`));
   if(out.length<5&&open.length){const byD={};open.forEach(r=>r.depts.forEach(x=>byD[x.dept]=(byD[x.dept]||0)+1));const busy=Object.entries(byD).sort((a,b)=>b[1]-a[1])[0];
-   const first=open.slice().sort((a,b)=>E.t(E.due(a))-E.t(E.due(b)))[0];
+   const first=open.filter(r=>E.due(r)).sort((a,b)=>E.t(E.due(a))-E.t(E.due(b)))[0];
    const firstIn=open.flatMap(r=>r.depts.filter(x=>x.due).map(x=>({r,x}))).sort((a,b)=>E.t(a.x.due)-E.t(b.x.due))[0];
-   const months={};open.forEach(r=>{const k=E.due(r).slice(0,7);months[k]=(months[k]||0)+1});const peak=Object.entries(months).sort((a,b)=>b[1]-a[1])[0];
+   const months={};open.filter(r=>E.due(r)).forEach(r=>{const k=E.due(r).slice(0,7);months[k]=(months[k]||0)+1});const peak=Object.entries(months).sort((a,b)=>b[1]-a[1])[0];
    const chain=open.filter(r=>r.deps.length).length;
    const extra=[
-    item("#req-"+first.id,"soon","#0F5981",AR()?`أول موعد نهائي: ${first.ref} · ${fmt(E.due(first))}`:`First deadline: ${first.ref} · ${fmt(E.due(first))}`,esc(L(first.title))),
+    first&&item("#req-"+first.id,"soon","#0F5981",AR()?`أول موعد نهائي: ${first.ref} · ${fmt(E.due(first))}`:`First deadline: ${first.ref} · ${fmt(E.due(first))}`,esc(L(first.title))),
     firstIn&&item("#req-"+firstIn.r.id,"dec","#002142",AR()?`أول مدخلات مطلوبة من الإدارات · ${fmt(firstIn.x.due)}`:`First department inputs due ${fmt(firstIn.x.due)}`,AR()?`${firstIn.r.ref} · يجب إرسال الطلب للإدارات قبلها بوقت كافٍ`:`${firstIn.r.ref} · send the requests well before this date`),
     busy&&item("#matrix","block","#8A7549",AR()?`${dshort(busy[0])}: الأكثر مشاركة`:`${dshort(busy[0])} carries the most work`,AR()?`مطلوب منها مدخلات في ${busy[1]} ${busy[1]<=10?"متطلبات":"متطلباً"}`:`inputs needed for ${busy[1]} requirements`),
     peak&&item("#brief","slip","#C47A14",AR()?`ذروة المواعيد: ${new Date(peak[0]+"-15").toLocaleDateString("ar-SA-u-ca-gregory-nu-latn",{month:"long",year:"numeric"})}`:`Busiest month: ${new Date(peak[0]+"-15").toLocaleDateString("en-GB",{month:"long",year:"numeric"})}`,AR()?`${peak[1]} ${peak[1]<=10?"مواعيد نهائية":"موعداً نهائياً"} في الشهر نفسه`:`${peak[1]} deadlines in the same month`),
