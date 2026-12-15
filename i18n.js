@@ -32,7 +32,7 @@ all:"الكل",status:"الحالة",dept:"الإدارة",indicator:"المؤش
 progress:"الإنجاز",howCalc:"طريقة الحساب",departments:"الإدارات",deliverables:"المخرجات",approvals:"سلسلة الاعتماد",dependencies:"الارتباطات",history:"سجل النشاط",discussion:"النقاش",attachments:"المرفقات",possession:"مَن استحوذ على الكرة ومدة ذلك",
 details:"التفاصيل",edit:"تعديل",duplicate:"نسخ",archive:"أرشفة",save:"حفظ",cancel:"إلغاء",close:"إغلاق",submit:"تسليم",markSubmitted:"تأكيد التسليم",addComment:"أضف تعليقاً",send:"إرسال",
 dueOn:"الموعد",daysLeft:"يوماً متبقياً",daysOver:"يوماً تأخيراً",today:"اليوم",revised:"معدل",original:"أصلي",extension:"مبرر التمديد",source:"المصدر",priority:"الأولوية",confidentiality:"السرية",assigned:"تاريخ التكليف",focal:"نقطة الارتكاز",assignee:"المكلف",reviewer:"جهة المراجعة",approver:"جهة الاعتماد النهائي",nextAction:"الإجراء التالي",latest:"آخر تحديث",escalation:"مستوى التصعيد",expected:"الإنجاز المتوقع",forecastWhy:"سبب التوقع",
-st_na:"غير مطلوب",st_pending:"قيد الانتظار",st_submitted:"تم التسليم",st_overdue:"متأخر",st_returned:"أُعيد",
+st_na:"لم يُطلب بعد",st_pending:"قيد الانتظار",st_submitted:"تم التسليم",st_overdue:"متأخر",st_returned:"أُعيد",
 ap_waiting:"بالانتظار",ap_pending:"لديه الآن",ap_approved:"معتمد",ap_returned:"أُعيد",
 ind_overdue:"متأخر",ind_approaching:"يقترب موعده",ind_blocked:"بانتظار متطلب آخر",ind_atRisk:"معرض للتأخير",ind_escalated:"مصعّد",ind_exec:"يتطلب تدخلاً تنفيذياً",
 upstream:"بانتظار",downstream:"يؤخّر",none:"لا يوجد",

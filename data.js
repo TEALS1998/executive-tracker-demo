@@ -309,12 +309,14 @@ for(const r of window.FET_SEED){if(typeof r.source==="string")r.source={en:r.sou
  const NX0={en:"Kick-off: brief the owner and start the first deliverable.",ar:"الانطلاق: إحاطة المسؤول والبدء في أول مخرج."};
  const IMP={"AUD-004":{en:"An open corrective action becomes a repeat audit finding if it is not closed on time.",ar:"يتحول الإجراء التصحيحي المفتوح إلى ملاحظة تدقيق متكررة إذا لم يُغلق في موعده."},
   "RCO-002":{en:"Without a suitable natural-grass pitch, first-team training quality is at risk.",ar:"بدون ملعب عشبي طبيعي مناسب تتأثر جودة تدريب الفريق الأول."}};
+ const K0=(d=>{d.setHours(0,0,0,0);return d.toISOString()})(new Date(D0));
  window.FET_SEED.forEach(r=>{
-  r.assignedAt=D0.toISOString();r.origDue=mv(r.origDue);r.revDue=null;r.extJust="";r.closedAt=null;
+  r.assignedAt=K0;r.origDue=mv(r.origDue);r.revDue=null;r.extJust="";r.closedAt=null;
   r.depts.forEach(x=>{x.requested=null;x.submitted=null;x.returned=false;x.comment="";if(x.due)x.due=new Date(Math.min(T(r.origDue)-3*864e5,Math.max(T(day(10)),T(mv(x.due))))).toISOString()});
   r.deliverables.forEach(d=>d.doneAt=null);
   r.approvals.forEach(a=>{a.state="waiting";a.at=null;a.since=null;a.comment=""});
-  r.statusLog=[{at:D0.toISOString(),status:"Not Started"}];r.owners=[{at:D0.toISOString(),who:"FP"}];
+  r.statusLog=[{at:K0,status:"Not Started"}];r.owners=[{at:K0,who:"FP"}];
   r.versions=(r.versions||[]).filter(v=>!/draft/i.test(v.v));r.attachments=[];r.comments=[];r.history=[];r.decisions=[];
   r.update=KO;r.next=r.depts.length?NX:NX0;if(IMP[r.ref])r.impact=IMP[r.ref];r.escalation=0;r.execFlag=false;r.archived=false})}
+window.FET_TODAY=null; /* live clock from here on: actions are stamped with the real time */
 })();
