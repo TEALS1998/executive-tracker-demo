@@ -316,7 +316,8 @@ h2::before{width:22px;height:22px;transform:none;border-radius:0;background:url(
 .kpis{gap:12px}
 .kpi{background:var(--paper);border:1.5px solid rgba(0,33,66,.14);border-radius:10px;padding:14px 14px 12px}
 .kpi::before{display:none}
-.kpi b{display:flex;gap:3px;font-size:30px}
+.kpi b{display:flex;gap:3px;font-size:30px;direction:ltr}
+[dir=rtl] .kpi b{justify-content:flex-end}
 .fl{font-style:normal;display:inline-grid;place-items:center;min-width:30px;height:42px;padding:0 4px;border-radius:5px;color:var(--paper);font-family:"AlUla SC",sans-serif;position:relative;
  background:linear-gradient(180deg,#0B3358 0 49%,#00172F 49% 51%,#002142 51% 100%);box-shadow:0 3px 0 rgba(48,34,28,.35),inset 0 1px 0 rgba(255,255,255,.12)}
 .fl::before,.fl::after{content:"";position:absolute;top:50%;width:3px;height:7px;margin-top:-3.5px;background:#A79078;border-radius:1px}
@@ -390,6 +391,10 @@ article.glass{border-radius:10px;-webkit-mask:radial-gradient(circle 11px at 100
 @media(max-width:1000px){.tabbar{border-radius:12px;border:2px solid var(--navy);background:var(--paper);box-shadow:4px 4px 0 var(--sand)}.tabbar a.on{border-radius:8px;box-shadow:inset 0 -4px 0 var(--sand)}}
 #glance{background:radial-gradient(70% 60% at 100% 0%,rgba(94,164,197,.4),transparent 65%),radial-gradient(60% 60% at 0% 100%,rgba(167,144,120,.45),transparent 65%),#F2ECE4}
 #glance::after{content:"";position:absolute;inset-inline:0;top:0;height:10px;background:var(--stripe)}
+.alt{display:block;font-size:12.5px;line-height:1.45;color:var(--mute);margin-top:2px;font-weight:400}
+.alt[lang=ar]{font-family:"DIN Next Arabic",sans-serif}.alt[lang=en]{font-family:"DIN Next Pro",sans-serif}
+[dir=rtl] .alt{text-align:right}[dir=ltr] .alt{text-align:left}
+#drawer h1+.alt{font-size:15px;margin:-2px 0 8px}
 </style>
 </head>
 <body>
