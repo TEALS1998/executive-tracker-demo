@@ -60,7 +60,7 @@ header.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:
 .brand .wm small{font-family:var(--disp);font-size:13px;letter-spacing:1.5px;color:var(--gold)}
 .brand .wm b{font-size:16.5px;color:var(--navy);font-weight:700}
 .demo{font-size:12px;background:rgba(94,164,197,.18);color:#0B4566;border:1px solid rgba(15,89,129,.18);border-radius:99px;padding:3px 11px;white-space:nowrap}
-.qwrap{flex:1;max-width:540px;position:relative;margin-inline:auto}
+.qwrap{flex:1;min-width:240px;max-width:540px;position:relative;margin-inline:auto}
 .qwrap svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--mute)}
 #q{width:100%;border:1px solid var(--line);background:rgba(255,255,255,.78);border-radius:14px;padding:9px 14px;padding-inline-start:42px;min-height:44px;font-size:15px;box-shadow:0 1px 0 #fff inset}
 #q:focus{border-color:rgba(15,89,129,.45);background:#fff;outline:none;box-shadow:0 0 0 4px rgba(94,164,197,.18)}
@@ -401,6 +401,29 @@ article.glass{border-radius:10px;-webkit-mask:radial-gradient(circle 11px at 100
 .sbox{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px;background:var(--paper);border:2px solid var(--navy);border-radius:10px;padding:14px;box-shadow:4px 4px 0 var(--sand)}
 .sbox span{display:block;font-size:12.5px;color:var(--mute);font-weight:500}.sbox b{font-size:15px;color:var(--navy)}.sbox i{font-style:normal}.sbox .full{grid-column:1/-1;border-top:1px dashed rgba(48,34,28,.2);padding-top:8px}
 @media(max-width:700px){.sbox{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- bilingual: English twin under the Arabic, always visible ---------- */
+.bi-en{display:block;font-family:"DIN Next Pro",sans-serif;font-size:.76em;line-height:1.35;font-weight:400;letter-spacing:.1px;text-transform:none;color:inherit;opacity:.68;text-align:right;margin-top:1px}
+.bi-en b,.bi-en em{font-weight:700}
+.chip .bi-en,.miss .bi-en,.btn .bi-en,.pill .bi-en,.demo .bi-en,td>.bi-en,a .chip .bi-en,.mt .bi-en,.tc-side .mute .bi-en,label .bi-en,.seg .bi-en,span.mute>.bi-en{display:inline;margin-inline-start:8px;font-size:.86em}
+.btn .bi-en{opacity:.8}
+nav.side a{flex-direction:row}nav.side a .bi-en{font-size:11px;margin-top:0}
+nav.side a{line-height:1.15;padding-block:6px}
+.lead .bi-en{font-size:.72em;margin-top:8px;opacity:.75}
+.greet .bi-en{font-family:"AlUla SC",sans-serif;font-size:.42em;opacity:.6;margin-top:6px}
+h1 .bi-en{font-family:"AlUla SC",sans-serif;font-size:.42em;opacity:.55;letter-spacing:1px}
+h2 .bi-en{display:inline;font-size:.68em;margin-inline-start:8px;opacity:.6}
+.kicker .bi-en{display:inline;margin-inline-start:6px}
+.tc-top .nm .bi-en{opacity:.8;font-size:.78em}
+.ins b .bi-en{font-weight:500;font-size:.82em}
+#glance .l .bi-en{font-size:.55em;margin-top:6px}
+th .bi-en{font-size:.92em}
+.brand .wm small .bi-en{display:none}
+header .demo .bi-en,#glanceBtn .bi-en{display:block;margin:0;font-size:10px;line-height:1.2}
+#glanceBtn{line-height:1.2;padding-block:4px}
+.sbox .chip{white-space:normal;display:inline-flex;flex-wrap:wrap}
+.sbox .chip .bi-en{display:block;width:100%;margin:0}
+#tRole .bi-en{display:block}
 [dir=rtl] .alt{text-align:right}[dir=ltr] .alt{text-align:left}
 #drawer h1+.alt{font-size:15px;margin:-2px 0 8px}
 </style>
@@ -432,6 +455,7 @@ article.glass{border-radius:10px;-webkit-mask:radial-gradient(circle 11px at 100
 <div class="toast" id="toast" role="status"></div>
 
 <script src="i18n.js"></script>
+<script src="pairs.js"></script>
 <script src="data.js"></script>
 <script src="engine.js"></script>
 <script src="app.js"></script>
