@@ -5,10 +5,10 @@ const day=n=>{const d=new Date(D0);d.setDate(d.getDate()+n);return d.toISOString
 window.FET_TODAY=D0.toISOString();
 
 const PILLARS=[
- {id:"POL",en:"Policies & Procedures",ar:"السياسات والإجراءات",tone:"#B5653B"},
- {id:"AUD",en:"Audit Requirements",ar:"متطلبات التدقيق",tone:"#8C6A43"},
- {id:"ANR",en:"Annual Report",ar:"التقرير السنوي",tone:"#C9973E"},
- {id:"RCO",en:"Risk & Compliance",ar:"المخاطر والامتثال",tone:"#6F7F5B"}];
+ {id:"POL",en:"Policies & Procedures",ar:"السياسات والإجراءات",tone:"#3D7F78"},
+ {id:"AUD",en:"Audit Requirements",ar:"متطلبات التدقيق",tone:"#27333E"},
+ {id:"ANR",en:"Annual Report",ar:"التقرير السنوي",tone:"#6C8AA0"},
+ {id:"RCO",en:"Risk & Compliance",ar:"المخاطر والامتثال",tone:"#B08D57"}];
 const DEPTS=[
  {id:"M1",en:"1st Men Football",ar:"الفريق الأول رجال",short:"1st Men",sar:"الأول رجال"},
  {id:"L1",en:"1st Ladies Football",ar:"الفريق الأول سيدات",short:"1st Ladies",sar:"الأول سيدات"},
@@ -33,9 +33,9 @@ const R=[];
 function req(o){R.push(o)}
 
 req({ref:"POL-001",p:"POL",pr:"High",conf:"Internal",wf:"policy",
- en:"Football Operations Policy v2 · review and amendments",ar:"سياسة عمليات كرة القدم الإصدار ٢ · المراجعة والتعديلات",
+ en:"Football Operations Policy v2 · review and amendments",ar:"سياسة عمليات كرة القدم الإصدار 2 · المراجعة والتعديلات",
  den:"Review the 2024 policy against current practice, collect each department's amendments and take v2 through legal review and approval.",
- dar:"مراجعة سياسة ٢٠٢٤ مقابل الممارسة الحالية، وجمع تعديلات كل إدارة، ثم المراجعة القانونية والاعتماد.",
+ dar:"مراجعة سياسة 2024 مقابل الممارسة الحالية، وجمع تعديلات كل إدارة، ثم المراجعة القانونية والاعتماد.",
  src:"Corporate policy review cycle",assignedAt:-40,due:12,
  depts:[{d:"M1",req:-38,due:-24,sub:-26},{d:"L1",req:-38,due:-24,sub:-22},{d:"AM",req:-38,due:-24,sub:-25},{d:"AL",req:-38,due:-24,sub:-17}],
  dl:[["Gap analysis against 2024 version",-30],["Consolidated amendments",-12],["Legal review memo",null],["Arabic and English final text",null]],
@@ -62,7 +62,7 @@ req({ref:"POL-002",p:"POL",pr:"Medium",conf:"Internal",wf:"policy",
 req({ref:"POL-003",p:"POL",pr:"Critical",conf:"Confidential",wf:"policy",
  en:"Academy Safeguarding Procedure",ar:"إجراء الحماية في الأكاديمية",
  den:"Safeguarding procedure for under-18 players: reporting lines, designated lead, training and incident log.",
- dar:"إجراء الحماية للاعبين دون ١٨ عاماً: خطوط الإبلاغ والمسؤول المعيّن والتدريب وسجل الحوادث.",
+ dar:"إجراء الحماية للاعبين دون 18 عاماً: خطوط الإبلاغ والمسؤول المعيّن والتدريب وسجل الحوادث.",
  src:"Risk register action (demo)",assignedAt:-30,due:6,
  depts:[{d:"AM",req:-28,due:-10,sub:-11},{d:"AL",req:-28,due:-10,sub:null,c:"Waiting for the designated lead appointment"}],
  dl:[["Draft procedure",-14],["Designated lead named",null],["Training plan",null]],
@@ -201,7 +201,7 @@ req({ref:"ANR-005",p:"ANR",pr:"Critical",conf:"Internal",wf:"report",
  st:[[-5,"Not Started"]],own:[[-5,"FP"]],ver:[],deps:["ANR-004"],upd:"",next:"Final step",impact:"The club annual report goes to the board on this date.",esc:0});
 
 req({ref:"RCO-001",p:"RCO",pr:"High",conf:"Confidential",wf:"risk",
- en:"Football risk register refresh 2026/27",ar:"تحديث سجل مخاطر كرة القدم ٢٠٢٦/٢٧",
+ en:"Football risk register refresh 2026/27",ar:"تحديث سجل مخاطر كرة القدم 2026/27",
  den:"Re-assess each football risk, owner, likelihood, impact and mitigation against the season's appetite bands.",
  dar:"إعادة تقييم كل خطر ومالكه واحتماليته وأثره وخطة التخفيف وفق حدود الرغبة في المخاطر للموسم.",
  src:"Enterprise risk cycle (demo)",assignedAt:-21,due:14,
@@ -272,12 +272,12 @@ window.FET_PILLARS=PILLARS;window.FET_DEPTS=DEPTS;window.FET_PEOPLE=PEOPLE;
 })();
 /* Arabic text for the free-text fields of the demonstration records */
 (function(){const A={
-"POL-001":["المراجعة القانونية جارية على المسودة الموحدة؛ بندان عن الإفراج عن اللاعبين يحتاجان صياغة.","مذكرة الشؤون القانونية ثم الرفع للرئيس التنفيذي لكرة القدم","بدون الإصدار الثاني يبقى النادي على سياسة لم تعد تطابق ممارسة تسجيل اللاعبين.",["تحليل الفجوات مقابل إصدار ٢٠٢٤","التعديلات الموحدة","مذكرة المراجعة القانونية","النص النهائي بالعربية والإنجليزية"]],
-"POL-002":["أرسل الفريق الأول رجال ملاحظاته؛ مدخلات الفريق الأول سيدات معلقة منذ ٨ أيام.","الفريق الأول سيدات يرسل خطوات التسجيل","فترة يناير تقترب؛ وبدون إجراء يعتمد التسجيل على أفراد.",["خريطة الإجراء الحالي","مسودة الإجراء","النماذج وقائمة التحقق"]],
-"POL-003":["لا تستطيع أكاديمية السيدات تسمية المسؤول المعيّن قبل اعتماد التعيين.","الرئيس التنفيذي لكرة القدم يؤكد المسؤول المعيّن","نشاط اللاعبين دون ١٨ عاماً مستمر دون إجراء معتمد؛ المخاطر على السمعة مرتفعة.",["مسودة الإجراء","تسمية المسؤول المعيّن","خطة التدريب"]],
+"POL-001":["المراجعة القانونية جارية على المسودة الموحدة؛ بندان عن الإفراج عن اللاعبين يحتاجان صياغة.","مذكرة الشؤون القانونية ثم الرفع للرئيس التنفيذي لكرة القدم","بدون الإصدار الثاني يبقى النادي على سياسة لم تعد تطابق ممارسة تسجيل اللاعبين.",["تحليل الفجوات مقابل إصدار 2024","التعديلات الموحدة","مذكرة المراجعة القانونية","النص النهائي بالعربية والإنجليزية"]],
+"POL-002":["أرسل الفريق الأول رجال ملاحظاته؛ مدخلات الفريق الأول سيدات معلقة منذ 8 أيام.","الفريق الأول سيدات يرسل خطوات التسجيل","فترة يناير تقترب؛ وبدون إجراء يعتمد التسجيل على أفراد.",["خريطة الإجراء الحالي","مسودة الإجراء","النماذج وقائمة التحقق"]],
+"POL-003":["لا تستطيع أكاديمية السيدات تسمية المسؤول المعيّن قبل اعتماد التعيين.","الرئيس التنفيذي لكرة القدم يؤكد المسؤول المعيّن","نشاط اللاعبين دون 18 عاماً مستمر دون إجراء معتمد؛ المخاطر على السمعة مرتفعة.",["مسودة الإجراء","تسمية المسؤول المعيّن","خطة التدريب"]],
 "POL-004":["اعتمده القانوني والرئيس التنفيذي لكرة القدم. لدى الرئيس التنفيذي للتوقيع.","توقيع الرئيس التنفيذي","مطلوب قبل المباراة القادمة على أرضنا ليعمل الفريق الطبي وفق بروتوكول معتمد.",["نص البروتوكول","قائمة اتفاقيات المستشفيات","جدول التمارين"]],
 "POL-005":["مطبق منذ الشهر الماضي.","مراجعة سنوية الموسم القادم","",["الإجراء","جدول البدلات اليومية"]],
-"AUD-001":["سلّمت ثلاثة فرق من أربعة. أكاديمية السيدات متأخرة ٣ أيام عن موعدها.","أكاديمية السيدات تسلّم قائمة الموظفين والأوصاف الوظيفية","يبدأ العمل الميداني للتدقيق في الموعد؛ أي فريق ناقص يصبح ملاحظة تدقيق.",["الهيكل التنظيمي","قائمة الموظفين لكل فريق","الأوصاف الوظيفية"]],
+"AUD-001":["سلّمت ثلاثة فرق من أربعة. أكاديمية السيدات متأخرة 3 أيام عن موعدها.","أكاديمية السيدات تسلّم قائمة الموظفين والأوصاف الوظيفية","يبدأ العمل الميداني للتدقيق في الموعد؛ أي فريق ناقص يصبح ملاحظة تدقيق.",["الهيكل التنظيمي","قائمة الموظفين لكل فريق","الأوصاف الوظيفية"]],
 "AUD-002":["سلّم الفريقان الأولان؛ الرئيس التنفيذي لكرة القدم يراجع قبل الإرسال للتدقيق.","مراجعة الرئيس التنفيذي لكرة القدم","",["قائمة العقود","مراجع الاعتماد"]],
 "AUD-003":["أعاده الرئيس التنفيذي لكرة القدم: إضافة التواريخ ومالك سجل الكشافين.","نقطة الارتكاز تعدل وتعيد الرفع","",["مسودة الرد","خطة العمل مع المسؤولين"]],
 "AUD-004":["رُفض جرد الأكاديمية لنقص عمود المقاسات. سبق تمديد الموعد مرة.","أكاديمية الرجال تعيد الجرد؛ والتمديد يحتاج قراراً","ثاني موعد يفوت على نفس إجراء التدقيق.",["جرد الفريق الأول","جرد الأكاديمية","المطابقة"]],
@@ -288,10 +288,13 @@ window.FET_PILLARS=PILLARS;window.FET_DEPTS=DEPTS;window.FET_PEOPLE=PEOPLE;
 "ANR-004":["","يبدأ بعد ANR-003","",["ملاحظات المراجعة"]],
 "ANR-005":["","المرحلة الأخيرة","يُرفع التقرير السنوي للنادي إلى مجلس الإدارة في هذا التاريخ.",["الفصل المصمم","مذكرة التسليم"]],
 "RCO-001":["سلّمت الفرق الأربعة؛ إدارة المخاطر تراجع التقييمات.","مراجعة إدارة المخاطر","",["ورشة التقييم","السجل المحدث","إقرارات المالكين"]],
-"RCO-002":["قُيّمت ثلاثة ملاعب؛ الخيار المفضل يحتاج اعتماد استئجار لستة أسابيع.","الرئيس التنفيذي لكرة القدم يعتمد الملعب المفضل","المؤشر أحمر: لا يوجد ملعب عشبي طبيعي مناسب من الأسبوع القادم.",["ورقة الخيارات (٣ ملاعب)","عقد الاستئجار"]],
+"RCO-002":["قُيّمت ثلاثة ملاعب؛ الخيار المفضل يحتاج اعتماد استئجار لستة أسابيع.","الرئيس التنفيذي لكرة القدم يعتمد الملعب المفضل","المؤشر أحمر: لا يوجد ملعب عشبي طبيعي مناسب من الأسبوع القادم.",["ورقة الخيارات (3 ملاعب)","عقد الاستئجار"]],
 "RCO-003":["أرقام أكاديمية السيدات معلقة.","قائمة استدعاءات أكاديمية السيدات","يغذي إحصاءات التقرير السنوي.",["قائمة الاستدعاءات","مطابقة الحدود"]],
 "RCO-004":["أنجز الفريق الأول رجال؛ ثلاثة فرق مستحقة غداً.","الفرق الثلاثة المتبقية","فوات التسليمات يعرض النادي لغرامات الاتحاد.",["قائمة الالتزامات","التقويم"]],
 "RCO-005":["معلق حتى يحدد إجراء التسجيل مكان حفظ نماذج الموافقة.","الاستئناف بعد POL-002","",["اختيار العينة","نتائج الاختبار"]]};
 for(const r of window.FET_SEED){const a=A[r.ref];if(!a)continue;r.update={en:r.update,ar:a[0]||r.update};r.next={en:r.next,ar:a[1]||r.next};r.impact={en:r.impact,ar:a[2]||r.impact};r.deliverables.forEach((d,i)=>d.t={en:d.t,ar:(a[3]||[])[i]||d.t})}
-const DC={"Waiting for the designated lead appointment":"بانتظار اعتماد تعيين المسؤول"};for(const r of window.FET_SEED)r.depts.forEach(x=>{if(x.comment)x.comment={en:x.comment,ar:DC[x.comment]||x.comment}});
+const DC={"Waiting for the designated lead appointment":"بانتظار اعتماد تعيين المسؤول"};
+const SRC={"Annual report plan (demo)":"خطة التقرير السنوي","Audit observation (demo)":"ملاحظة تدقيق","Audit recommendation (demo)":"توصية تدقيق","CEO Office timeline (demo)":"الجدول الزمني لمكتب الرئيس التنفيذي","Compliance obligations (demo)":"التزامات الامتثال","Corporate policy review cycle":"دورة مراجعة سياسات النادي","Enterprise risk cycle (demo)":"دورة إدارة المخاطر المؤسسية","Internal Audit request list (demo)":"قائمة طلبات التدقيق الداخلي","KRI breach alert (demo)":"تنبيه تجاوز مؤشر المخاطر","KRI calendar (demo)":"تقويم مؤشرات المخاطر","Medical department":"الإدارة الطبية","Operations":"العمليات","Risk register action (demo)":"إجراء من سجل المخاطر"};
+const EXT={"Kit store moved site; count could not start on time.":"انتقل مستودع المعدات إلى موقع آخر، فلم يبدأ الجرد في موعده."};
+for(const r of window.FET_SEED){if(typeof r.source==="string")r.source={en:r.source,ar:SRC[r.source]||r.source};if(r.extJust&&typeof r.extJust==="string")r.extJust={en:r.extJust,ar:EXT[r.extJust]||r.extJust}}for(const r of window.FET_SEED)r.depts.forEach(x=>{if(x.comment)x.comment={en:x.comment,ar:DC[x.comment]||x.comment}});
 })();
