@@ -33,7 +33,8 @@ const isDeptRole=()=>["M1","L1","AM","AL"].includes(S.role);
 const visible=()=>R.filter(r=>!r.archived&&(!isDeptRole()||r.depts.some(x=>x.dept===S.role)));
 const ind=(r,d)=>E.indicators(R,r,d);
 const indChips=(o)=>[o.overdue&&`<span class="chip r">${t("ind_overdue")} · ${AR()?arDays(-o.daysLeft):-o.daysLeft+"d"}</span>`,o.approaching&&`<span class="chip a">${t("ind_approaching")}</span>`,o.atRisk&&`<span class="chip a">${t("ind_atRisk")}</span>`,o.blocked&&`<span class="chip">${t("ind_blocked")}</span>`,o.escalated&&`<span class="chip r">${t("ind_escalated")}</span>`,o.exec&&`<span class="chip k">${t("ind_exec")}</span>`].filter(Boolean).join(" ");
-const strata=(pct,tone)=>`<div class="strata" role="img" aria-label="${pct}%"><i style="width:${pct}%;background:linear-gradient(90deg,${tone||"var(--sand)"},var(--sand2))"></i></div>`;
+const strata=(pct,tone)=>`<div class="strata" role="img" aria-label="${pct}%"><i style="width:${pct}%;background-color:${tone||"var(--blue)"}"></i></div>`;
+const flip=v=>String(v).split("").map(c=>`<i class="fl">${c}</i>`).join("");
 const arCount=(n,one,two,few,many)=>n===0?"لا "+many:n===1?one:n===2?two:n<=10?n+" "+few:n+" "+many;
 const arDays=n=>n===0?"اليوم":n===1?"يوم واحد":n===2?"يومان":n<=10?n+" أيام":n+" يوماً";
 const daysTxt=(n,over)=>AR()?(over?"متأخر "+arDays(n):n===0?"يستحق اليوم":"متبقٍ "+arDays(n)):(n+" day"+(n===1?"":"s")+(over?" overdue":" left"));
@@ -41,11 +42,12 @@ const dl=o=>o.daysLeft==null?(AR()?"بدون موعد":"no deadline"):o.daysLeft
 const log=(r,text,by)=>{(r.history=r.history||[]).push({at:new Date().toISOString(),by:by||S.role,text});persist(r)};
 
 /* ---------- background contours (AlUla topography, drawn once) ---------- */
-{const sv=$("#facetsvg");if(sv){sv.setAttribute("viewBox","0 0 1600 1000");let h="",seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
-  const pts=[];for(let y=-1;y<=6;y++)for(let x=-1;x<=10;x++)pts.push([x*180+(y%2?90:0)+rnd()*70-35,y*180+rnd()*70-35]);
-  const W=12;for(let y=0;y<7;y++)for(let x=0;x<11;x++){const a=pts[y*W+x],b=pts[y*W+x+1],c=pts[(y+1)*W+x],d=pts[(y+1)*W+x+1];if(!d)continue;
-   [[a,b,c],[b,d,c]].forEach(tri=>{const k=rnd();const op=(k<.18?0.10:k<.3?0.05:0).toFixed(2);const col=k<.09?"#5EA4C5":k<.18?"#A79078":"#FFFFFF";
-    h+=`<path d="M${tri.map(p=>p.map(v=>v.toFixed(0)).join(" ")).join("L")}Z" fill="${col}" fill-opacity="${op}" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/>`})}
+{const sv=$("#facetsvg");if(sv){sv.setAttribute("viewBox","0 0 1600 1000");let h="";
+  for(let k=0;k<12;k++)h+=`<rect x="${k*134}" y="0" width="67" height="1000" fill="#A79078" fill-opacity=".045"/>`;
+  h+=`<g fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="3"><rect x="60" y="60" width="1480" height="880" rx="4"/><path d="M800 60V940"/><circle cx="800" cy="500" r="130"/><circle cx="800" cy="500" r="5" fill="#fff"/>
+  <rect x="60" y="270" width="230" height="460"/><rect x="60" y="390" width="80" height="220"/><path d="M290 410A120 120 0 0 1 290 590"/><circle cx="215" cy="500" r="4" fill="#fff"/>
+  <rect x="1310" y="270" width="230" height="460"/><rect x="1460" y="390" width="80" height="220"/><path d="M1310 410A120 120 0 0 0 1310 590"/><circle cx="1385" cy="500" r="4" fill="#fff"/>
+  <path d="M60 85A25 25 0 0 0 85 60M1515 60A25 25 0 0 0 1540 85M60 915A25 25 0 0 1 85 940M1540 915A25 25 0 0 0 1515 940"/></g>`;
   sv.innerHTML=h}}
 
 /* ---------- navigation ---------- */
@@ -96,13 +98,17 @@ function attentionItems(){return visible().map(r=>({r,o:ind(r)})).filter(x=>x.o.
 
 /* ---------- HOME ---------- */
 function viewHome(){const now=NOW(),snap=E.snapshot(visible(),now);const att=attentionItems();const dec=decisionItems();
-  const lead=AR()?(()=>{const a=att.length,o=snap.overdue,q=snap.approaching;
+  let lead=AR()?(()=>{const a=att.length,o=snap.overdue,q=snap.approaching;
    const m=a===0?"لا توجد مسائل تحتاج تدخلك":a===1?"<em>مسألة واحدة</em> تحتاج تدخلك":a===2?"<em>مسألتان</em> تحتاجان تدخلك":`<em>${a} ${a<=10?"مسائل":"مسألة"}</em> تحتاج تدخلك`;
    const ov=o===0?"لا يوجد متطلب متأخر":o===1?"متطلب واحد متأخر":o===2?"متطلبان متأخران":`${o} ${o<=10?"متطلبات متأخرة":"متطلباً متأخراً"}`;
    const ap=q===0?"لا يستحق أي متطلب هذا الأسبوع":q===1?"متطلب واحد يستحق خلال أسبوع":q===2?"متطلبان يستحقان خلال أسبوع":`${q} ${q<=10?"متطلبات تستحق":"متطلباً يستحق"} خلال أسبوع`;
    return `نسبة إنجاز قطاع كرة القدم ${snap.pct}٪. ${m}، و${ov}، و${ap}.`})()
    :(()=>{const a=att.length,o=snap.overdue,q=snap.approaching;
    return `The football sector is ${snap.pct}% complete. ${a===0?"Nothing needs you":`<em>${a} ${a===1?"matter needs":"matters need"}</em> you`}, ${o===0?"nothing is":o===1?"1 item is":o+" items are"} overdue and ${q===0?"nothing falls":q===1?"1 item falls":q+" items fall"} due this week.`})();
+  const vis=visible(),started=vis.some(r=>E.status(r,now)!=="Not Started");
+  if(!started&&vis.length){const first=vis.slice().sort((a,b)=>E.t(E.due(a))-E.t(E.due(b)))[0],n=vis.length;
+   lead=AR()?`قطاع كرة القدم في مرحلة الانطلاق: <em>${n} ${n<=10?"متطلبات جاهزة":"متطلباً جاهزاً"}</em> للبدء، ولم يبدأ أي منها بعد. أول موعد نهائي ${fmt(E.due(first),true)} (${first.ref}).`
+    :`The football sector is at kick-off: <em>${n} requirements</em> are ready to start and none has begun yet. The first deadline is ${fmt(E.due(first),true)} (${first.ref}).`}
   const rs=E.responseStats(R);
   const k=[["active",snap.active,""],["completed",snap.done,""],["overdue",snap.overdue,snap.overdue?"hot":""],["approaching",snap.approaching,""],["awaitingDept",snap.awaitingDept,""],["awaitingApproval",snap.awaitingApproval,""],["critical",snap.critical,snap.critical?"hot":""],["outstandingDecisions",dec.length,dec.length?"hot":""]];
   const hr=new Date().getHours(),nm={FP:{en:"Tareem",ar:"تريم"}}[S.role];const rn=nm?L(nm):roleName(S.role);
@@ -115,14 +121,13 @@ function viewHome(){const now=NOW(),snap=E.snapshot(visible(),now);const att=att
     <div class="acts">${nd?`<a class="btn" href="#decisions" style="text-decoration:none">${ic("decisions")}${AR()?(nd===1?"قرار واحد بانتظارك":nd===2?"قراران بانتظارك":nd+" قرارات بانتظارك"):(nd===1?"1 decision waiting":nd+" decisions waiting")}</a>`:""}<a class="btn o" href="#brief" style="text-decoration:none">${ic("brief")}${t("brief")}</a><button class="btn o" id="heroGlance">${t("glance")}</button></div>
     <div class="mute" style="font-size:12.5px;margin-top:16px">${t("updated")}: ${new Date(S.loadedAt||Date.now()).toLocaleTimeString(AR()?"ar-SA-u-nu-latn":"en-GB",{hour:"2-digit",minute:"2-digit"})}</div></div>
    <div class="shieldbox">${shieldSVG(snap.pct,{label:t("sector")})}</div></section>
-  <div class="pills4">${P.map(p=>{const s=snap.pill[p.id];const n=10,f=Math.round(s.pct/10);return`<a href="#pillar-${p.id}" class="glass pcard"><span class="cap" style="background:${p.tone}"></span>
-   <div class="row" style="justify-content:space-between;gap:6px"><span class="nm">${esc(L(p))}</span><span class="chip">${s.n} ${AR()?(s.n>=3&&s.n<=10?"متطلبات":"متطلباً"):(s.n===1?"item":"items")}</span></div>
-   <div class="big" style="color:${p.tone}">${s.pct}<small>%</small></div>
-   <div class="facets" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i style="${i<f?`background:${p.tone};opacity:${(0.55+i*0.045).toFixed(2)}`:""}"></i>`).join("")}</div>
-   <div class="ft">${s.done?`<span class="chip g">${s.done} ${t("completed")}</span>`:""}${s.overdue?`<span class="chip r">${s.overdue} ${t("overdue")}</span>`:""}${s.exec?`<span class="chip k">${s.exec} ${t("ind_exec")}</span>`:""}${!s.overdue&&!s.exec?`<span class="chip g">${AR()?"لا تأخير":"On track"}</span>`:""}</div></a>`}).join("")}</div>
+  <div class="pills4">${P.map((p,pi)=>{const s=snap.pill[p.id];return`<a href="#pillar-${p.id}" class="tcard" style="--tone:${p.tone}">
+   <div class="tc-top"><span class="no">0${pi+1}</span><span class="nm">${esc(L(p))}</span></div>
+   <div class="tc-mid">${shieldSVG(s.pct,{tone:p.tone,small:1,label:L(p)})}<div class="tc-side"><span class="kick">${s.pct===0&&!s.done?(AR()?"جاهز للانطلاق":"Ready for kick-off"):s.exec?(AR()?"يحتاج تدخلاً":"Needs attention"):(AR()?"ضمن المسار":"On track")}</span><span class="mute" style="font-size:12.5px">${AR()?"المحور":"Pillar"} ${p.id}</span></div></div>
+   <div class="tc-stats"><div><b>${s.n}</b><span>${AR()?"المتطلبات":"Items"}</span></div><div><b>${s.done}</b><span>${t("completed")}</span></div><div><b class="${s.overdue?"hot":""}">${s.overdue}</b><span>${t("overdue")}</span></div><div><b class="${s.exec?"hot":""}">${s.exec}</b><span>${AR()?"تدخل":"Exec"}</span></div></div></a>`}).join("")}</div>
   <div class="split">
    <section class="glass sect"><h2>${AR()?"رؤى ذكية":"Smart insights"}</h2><div class="ins">${insights(snap,dec,rs)}</div></section>
-   <section class="glass sect"><h2>${AR()?"المؤشرات":"Key figures"}</h2><div class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))">${k.map(([key,v,c])=>`<button class="kpi ${c}" data-k="${key}"><b>${v}</b><span>${t(key)}</span></button>`).join("")}</div></section></div>
+   <section class="glass sect"><h2>${AR()?"لوحة النتائج":"Scoreboard"}</h2><div class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))">${k.map(([key,v,c])=>`<button class="kpi ${c}" data-k="${key}"><b aria-label="${v}">${flip(v)}</b><span>${t(key)}</span></button>`).join("")}</div></section></div>
   <section class="glass sect" style="margin-top:18px"><h2>${t("attention")}</h2><div class="att">${att.map(({r,o})=>attItem(r,o)).join("")||`<p class="mute">${t("dc_none")}</p>`}</div></section>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));margin-top:18px">
    <section class="glass sect"><h2>${t("respTitle")}</h2>${respTable(rs)}</section>
@@ -141,6 +146,18 @@ function insights(snap,dec,rs){const now=NOW(),out=[],open=visible().filter(r=>!
   if(soon.length){const n=soon.length;out.push(item("#req-"+soon[0].r.id,"soon","#0F5981",AR()?(n===1?"متطلب واحد يستحق هذا الأسبوع":n===2?"متطلبان يستحقان هذا الأسبوع":`${n} متطلبات تستحق هذا الأسبوع`):`${n} item${n===1?"":"s"} fall${n===1?"s":""} due this week`,`${AR()?"الأقرب":"Next"}: ${soon[0].r.ref} · ${fmt(E.due(soon[0].r))}`))}
   const fast=Object.entries(rs).filter(([k,v])=>v.avg!=null).sort((a,b)=>a[1].avg-b[1].avg)[0];
   if(fast)out.push(item("#matrix","best","#00804A",AR()?`${dshort(fast[0])} الأسرع استجابة`:`${dshort(fast[0])} responds fastest`,AR()?`متوسط الاستجابة ${arDays(fast[1].avg)}`:`${fast[1].avg}-day average response`));
+  if(out.length<5&&open.length){const byD={};open.forEach(r=>r.depts.forEach(x=>byD[x.dept]=(byD[x.dept]||0)+1));const busy=Object.entries(byD).sort((a,b)=>b[1]-a[1])[0];
+   const first=open.slice().sort((a,b)=>E.t(E.due(a))-E.t(E.due(b)))[0];
+   const firstIn=open.flatMap(r=>r.depts.filter(x=>x.due).map(x=>({r,x}))).sort((a,b)=>E.t(a.x.due)-E.t(b.x.due))[0];
+   const months={};open.forEach(r=>{const k=E.due(r).slice(0,7);months[k]=(months[k]||0)+1});const peak=Object.entries(months).sort((a,b)=>b[1]-a[1])[0];
+   const chain=open.filter(r=>r.deps.length).length;
+   const extra=[
+    item("#req-"+first.id,"soon","#0F5981",AR()?`أول موعد نهائي: ${first.ref} · ${fmt(E.due(first))}`:`First deadline: ${first.ref} · ${fmt(E.due(first))}`,esc(L(first.title))),
+    firstIn&&item("#req-"+firstIn.r.id,"dec","#002142",AR()?`أول مدخلات مطلوبة من الإدارات · ${fmt(firstIn.x.due)}`:`First department inputs due ${fmt(firstIn.x.due)}`,AR()?`${firstIn.r.ref} · يجب إرسال الطلب للإدارات قبلها بوقت كافٍ`:`${firstIn.r.ref} · send the requests well before this date`),
+    busy&&item("#matrix","block","#8A7549",AR()?`${dshort(busy[0])}: الأكثر مشاركة`:`${dshort(busy[0])} carries the most work`,AR()?`مطلوب منها مدخلات في ${busy[1]} ${busy[1]<=10?"متطلبات":"متطلباً"}`:`inputs needed for ${busy[1]} requirements`),
+    peak&&item("#brief","slip","#C47A14",AR()?`ذروة المواعيد: ${new Date(peak[0]+"-15").toLocaleDateString("ar-SA-u-ca-gregory-nu-latn",{month:"long",year:"numeric"})}`:`Busiest month: ${new Date(peak[0]+"-15").toLocaleDateString("en-GB",{month:"long",year:"numeric"})}`,AR()?`${peak[1]} ${peak[1]<=10?"مواعيد نهائية":"موعداً نهائياً"} في الشهر نفسه`:`${peak[1]} deadlines in the same month`),
+    chain&&item("#map","best","#5EA4C5",AR()?`${chain} ${chain<=10?"متطلبات تعتمد":"متطلباً يعتمد"} على متطلبات أخرى`:`${chain} requirements depend on others`,AR()?"خريطة الترابط توضّح ترتيب البدء الصحيح":"Open the dependency map to see the right starting order")].filter(Boolean);
+   out.push(...extra.slice(0,5-out.length))}
   return out.join("")||`<p class="mute">${t("none")}</p>`}
 function attItem(r,o){const p=pil(r.pillar),h=E.holder(r,NOW());const ap=E.approvalsAt(r,NOW()).find(a=>a.state==="pending");
   const need=ap?(AR()?"اعتماد ":"Approval by ")+who(ap.who):L(r.next);
@@ -168,7 +185,8 @@ function viewPillar(id){const p=pil(id),now=NOW(),rows=visible().filter(r=>r.pil
   list.sort(f.sort==="priority"?(a,b)=>pri[a.r.priority]-pri[b.r.priority]:f.sort==="progress"?(a,b)=>a.pc-b.pc:(a,b)=>(E.t(E.due(a.r))??9e15)-(E.t(E.due(b.r))??9e15));
   const open=rows.filter(r=>!E.isDone(r,now)),blockedBy={};open.forEach(r=>E.deptSummary(r,now).outstanding.forEach(d=>blockedBy[d]=(blockedBy[d]||0)+1));
   const top=Object.entries(blockedBy).sort((a,b)=>b[1]-a[1])[0];
-  const summ=AR()?`${snap.pct}٪ مكتمل · ${snap.n} متطلبات، ${snap.done} مكتملة، ${snap.overdue} متأخرة.${top?` أكثر إدارة معلق لديها تسليمات: ${dshort(top[0])} (${top[1]}).`:""}`
+  const notStarted=rows.every(r=>E.status(r,now)==="Not Started");
+  const summ=notStarted?(AR()?`لم يبدأ العمل بعد · ${snap.n} ${snap.n<=10?"متطلبات جاهزة":"متطلباً جاهزاً"} للانطلاق، وأول موعد نهائي ${fmt(rows.map(E.due).filter(Boolean).sort()[0],true)}.`:`Not started yet · ${snap.n} requirements ready for kick-off; the first deadline is ${fmt(rows.map(E.due).filter(Boolean).sort()[0],true)}.`):AR()?`${snap.pct}٪ مكتمل · ${snap.n} متطلبات، ${snap.done} مكتملة، ${snap.overdue} متأخرة.${top?` أكثر إدارة معلق لديها تسليمات: ${dshort(top[0])} (${top[1]}).`:""}`
    :`${snap.pct}% complete · ${snap.n} requirements, ${snap.done} complete, ${snap.overdue} overdue.${top?` Most outstanding submissions sit with ${dshort(top[0])} (${top[1]}).`:""}`;
   const extra=id==="AUD"?auditReadiness(rows):id==="RCO"?riskLens(rows):id==="ANR"?anrChain(rows):govGap(rows);
   return`<section class="glass facet phead"><div>${shieldSVG(snap.pct,{tone:p.tone,tone2:p.tone,small:1,label:L(p)})}</div>
@@ -351,7 +369,7 @@ function viewTime(){const now=NOW(),d=new Date(E.t(now)+S.tm*864e5).toISOString(
   return`<h1>${t("time")}</h1><div class="glass" style="padding:16px 20px;margin-top:14px"><label for="tmR"><b>${t("tm_title")} ${fmt(d,true)}</b></label><input id="tmR" type="range" min="-60" max="0" step="1" value="${S.tm}" style="width:100%;accent-color:var(--sand);margin-top:10px"><div class="row mute" style="justify-content:space-between;font-size:12px"><span>−60 ${AR()?"يوماً":"days"}</span><span>${t("today")}</span></div></div>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:16px;align-items:center"><div class="glass" style="padding:8px;text-align:center"><div class="mute" style="font-size:12.5px;margin-top:6px">${fmt(d,true)}</div>${pulseSVG(a,280)}</div><div class="glass" style="padding:8px;text-align:center"><div class="mute" style="font-size:12.5px;margin-top:6px">${t("today")}</div>${pulseSVG(b,280)}</div>
   <div class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[["sector",a.pct+"% → "+b.pct+"%"],["overdue",a.overdue+" → "+b.overdue],["completed",a.done+" → "+b.done],["awaitingDept",a.awaitingDept+" → "+b.awaitingDept]].map(([k,v])=>`<div class="kpi"><b style="font-size:20px">${v}</b><span>${t(k)}</span></div>`).join("")}</div></div>
-  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:16px">${lst("tm_improved",improved,o=>`<li><a href="#req-${o.r.id}">${o.r.ref}</a> ${A[o.r.id].pct}% → ${o.pct}%</li>`)}${lst("tm_delayed",delayed,o=>`<li><a href="#req-${o.r.id}">${o.r.ref}</a> ${esc(L(o.r.title))}</li>`)}${lst("tm_closed",closed,o=>`<li><a href="#req-${o.r.id}">${o.r.ref}</a> ${esc(L(o.r.title))}</li>`)}${lst("tm_new",added,o=>`<li><a href="#req-${o.r.id}">${o.r.ref}</a> ${esc(L(o.r.title))}</li>`)}</div>`}
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:16px;align-items:start">${lst("tm_improved",improved,o=>`<li><a href="#req-${o.r.id}">${o.r.ref}</a> ${A[o.r.id].pct}% → ${o.pct}%</li>`)}${lst("tm_delayed",delayed,o=>`<li><a href="#req-${o.r.id}">${o.r.ref}</a> ${esc(L(o.r.title))}</li>`)}${lst("tm_closed",closed,o=>`<li><a href="#req-${o.r.id}">${o.r.ref}</a> ${esc(L(o.r.title))}</li>`)}${lst("tm_new",added,o=>`<li><a href="#req-${o.r.id}">${o.r.ref}</a> ${esc(L(o.r.title))}</li>`)}</div>`}
 
 /* ---------- WHAT-IF ---------- */
 function viewWhatIf(){const now=NOW(),open=R.filter(r=>!r.archived&&!E.isDone(r,now));const base={},scn={},m1={},m2={};open.forEach(r=>{base[r.id]=E.forecast(R,r,null,m1);scn[r.id]=E.forecast(R,r,{[S.wi.dept]:S.wi.days},m2)});
@@ -437,7 +455,7 @@ $("#q").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.value.trim()
 /* ---------- 10-SECOND VIEW ---------- */
 $("#glanceBtn").onclick=()=>{const snap=E.snapshot(visible(),NOW()),att=attentionItems(),d=decisionItems();
   const n=d.length,decTxt=AR()?(n===0?"لا توجد قرارات تنتظرك.":n===1?`<b style="color:var(--bad)">قرار واحد</b> ينتظرك.`:n===2?`<b style="color:var(--bad)">قراران</b> ينتظرانك.`:`<b style="color:var(--bad)">${n}</b> ${n<=10?"قرارات تنتظرك":"قراراً ينتظرك"}.`):(n===0?"No decisions are waiting for you.":`<b style="color:var(--bad)">${n}</b> decision${n===1?" is":"s are"} waiting for you.`);
-  $("#glance").innerHTML=`<div class="row" style="gap:14px"><img src="${$("#crestImg").src}" alt="" style="width:54px"><div><div class="kicker">${AR()?"نظرة سريعة":"QUICK VIEW"}</div><div class="mute">${t("club")} · ${fmt(NOW(),true)}</div></div></div><div class="l">${AR()?`نسبة إنجاز قطاع كرة القدم <b style="font-family:var(--disp);font-weight:400;color:var(--blue)">${snap.pct}٪</b>.`:`Football sector work is <b style="font-family:var(--disp);font-weight:400;color:var(--blue)">${snap.pct}%</b> complete.`}</div><div class="l">${decTxt}</div><div class="l" style="font-size:clamp(18px,2.4vw,28px)">${att[0]?(AR()?"الأهم: ":"Most urgent: ")+esc(L(att[0].r.title))+" · "+fmt(E.due(att[0].r)):""}</div><div class="row"><a class="btn" href="#decisions" id="gD" style="text-decoration:none">${t("decisions")}</a><button class="btn o" id="gC">${t("glanceClose")}</button></div>`;
+  $("#glance").innerHTML=`<div class="row" style="gap:14px"><img src="${$("#crestImg").src}" alt="" style="width:54px"><div><div class="kicker">${AR()?"نظرة سريعة":"QUICK VIEW"}</div><div class="mute">${t("club")} · ${fmt(NOW(),true)}</div></div></div><div class="l">${!visible().some(r=>E.status(r,NOW())!=="Not Started")?(AR()?`قطاع كرة القدم في مرحلة الانطلاق: <b style="font-family:var(--disp);font-weight:400;color:var(--blue)">${visible().length}</b> ${visible().length<=10?"متطلبات جاهزة":"متطلباً جاهزاً"} للبدء.`:`The football sector is at kick-off: <b style="font-family:var(--disp);font-weight:400;color:var(--blue)">${visible().length}</b> requirements ready to start.`):AR()?`نسبة إنجاز قطاع كرة القدم <b style="font-family:var(--disp);font-weight:400;color:var(--blue)">${snap.pct}٪</b>.`:`Football sector work is <b style="font-family:var(--disp);font-weight:400;color:var(--blue)">${snap.pct}%</b> complete.`}</div><div class="l">${decTxt}</div><div class="l" style="font-size:clamp(18px,2.4vw,28px)">${att[0]?(AR()?"الأهم: ":"Most urgent: ")+esc(L(att[0].r.title))+" · "+fmt(E.due(att[0].r)):""}</div><div class="row"><a class="btn" href="#decisions" id="gD" style="text-decoration:none">${t("decisions")}</a><button class="btn o" id="gC">${t("glanceClose")}</button></div>`;
   $("#glance").classList.add("on");$("#gC").onclick=()=>$("#glance").classList.remove("on");$("#gD").onclick=()=>$("#glance").classList.remove("on");$("#gC").focus()};
 
 /* ---------- render ---------- */

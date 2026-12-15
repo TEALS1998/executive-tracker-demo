@@ -297,4 +297,24 @@ const DC={"Waiting for the designated lead appointment":"بانتظار اعتم
 const SRC={"Annual report plan (demo)":"خطة التقرير السنوي","Audit observation (demo)":"ملاحظة تدقيق","Audit recommendation (demo)":"توصية تدقيق","CEO Office timeline (demo)":"الجدول الزمني لمكتب الرئيس التنفيذي","Compliance obligations (demo)":"التزامات الامتثال","Corporate policy review cycle":"دورة مراجعة سياسات النادي","Enterprise risk cycle (demo)":"دورة إدارة المخاطر المؤسسية","Internal Audit request list (demo)":"قائمة طلبات التدقيق الداخلي","KRI breach alert (demo)":"تنبيه تجاوز مؤشر المخاطر","KRI calendar (demo)":"تقويم مؤشرات المخاطر","Medical department":"الإدارة الطبية","Operations":"العمليات","Risk register action (demo)":"إجراء من سجل المخاطر"};
 const EXT={"Kit store moved site; count could not start on time.":"انتقل مستودع المعدات إلى موقع آخر، فلم يبدأ الجرد في موعده."};
 for(const r of window.FET_SEED){if(typeof r.source==="string")r.source={en:r.source,ar:SRC[r.source]||r.source};if(r.extJust&&typeof r.extJust==="string")r.extJust={en:r.extJust,ar:EXT[r.extJust]||r.extJust}}for(const r of window.FET_SEED)r.depts.forEach(x=>{if(x.comment)x.comment={en:x.comment,ar:DC[x.comment]||x.comment}});
+
+/* ---------- KICK-OFF STATE ----------
+   The programme has not started: nothing is in progress or closed. Every requirement is assigned today,
+   departments have not been asked yet, no deliverable, submission or approval exists, and every deadline is in the future.
+   Deadlines keep their original spacing, shifted so the earliest falls 21 days from today; department inputs fall at least 10 days out and before the requirement deadline. */
+{const D0=new Date(window.FET_TODAY),day=n=>{const d=new Date(D0);d.setDate(d.getDate()+n);return d.toISOString()};const T=E=>new Date(E).getTime();const all=window.FET_SEED.map(r=>r.origDue).filter(Boolean);
+ const min=Math.min(...all.map(T)),shift=Math.max(0,T(day(21))-min);const mv=v=>v?new Date(T(v)+shift).toISOString():v;
+ const KO={en:"Not started. The requirement is assigned and ready for kick-off.",ar:"لم يبدأ بعد. المتطلب مُسند وجاهز للانطلاق."};
+ const NX={en:"Kick-off: brief the owner and request inputs from the departments.",ar:"الانطلاق: إحاطة المسؤول وطلب المدخلات من الإدارات."};
+ const NX0={en:"Kick-off: brief the owner and start the first deliverable.",ar:"الانطلاق: إحاطة المسؤول والبدء في أول مخرج."};
+ const IMP={"AUD-004":{en:"An open corrective action becomes a repeat audit finding if it is not closed on time.",ar:"يتحول الإجراء التصحيحي المفتوح إلى ملاحظة تدقيق متكررة إذا لم يُغلق في موعده."},
+  "RCO-002":{en:"Without a suitable natural-grass pitch, first-team training quality is at risk.",ar:"بدون ملعب عشبي طبيعي مناسب تتأثر جودة تدريب الفريق الأول."}};
+ window.FET_SEED.forEach(r=>{
+  r.assignedAt=D0.toISOString();r.origDue=mv(r.origDue);r.revDue=null;r.extJust="";r.closedAt=null;
+  r.depts.forEach(x=>{x.requested=null;x.submitted=null;x.returned=false;x.comment="";if(x.due)x.due=new Date(Math.min(T(r.origDue)-3*864e5,Math.max(T(day(10)),T(mv(x.due))))).toISOString()});
+  r.deliverables.forEach(d=>d.doneAt=null);
+  r.approvals.forEach(a=>{a.state="waiting";a.at=null;a.since=null;a.comment=""});
+  r.statusLog=[{at:D0.toISOString(),status:"Not Started"}];r.owners=[{at:D0.toISOString(),who:"FP"}];
+  r.versions=(r.versions||[]).filter(v=>!/draft/i.test(v.v));r.attachments=[];r.comments=[];r.history=[];r.decisions=[];
+  r.update=KO;r.next=r.depts.length?NX:NX0;if(IMP[r.ref])r.impact=IMP[r.ref];r.escalation=0;r.execFlag=false;r.archived=false})}
 })();
