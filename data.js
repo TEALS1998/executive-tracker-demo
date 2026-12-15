@@ -5,10 +5,10 @@ const day=n=>{const d=new Date(D0);d.setDate(d.getDate()+n);return d.toISOString
 window.FET_TODAY=D0.toISOString();
 
 const PILLARS=[
- {id:"POL",en:"Policies & Procedures",ar:"السياسات والإجراءات",tone:"#3D7F78"},
- {id:"AUD",en:"Audit Requirements",ar:"متطلبات التدقيق",tone:"#27333E"},
- {id:"ANR",en:"Annual Report",ar:"التقرير السنوي",tone:"#6C8AA0"},
- {id:"RCO",en:"Risk & Compliance",ar:"المخاطر والامتثال",tone:"#B08D57"}];
+ {id:"POL",en:"Policies & Procedures",ar:"السياسات والإجراءات",tone:"#0F5981"},
+ {id:"AUD",en:"Audit Requirements",ar:"متطلبات التدقيق",tone:"#30221C"},
+ {id:"ANR",en:"Annual Report",ar:"التقرير السنوي",tone:"#5EA4C5"},
+ {id:"RCO",en:"Risk & Compliance",ar:"المخاطر والامتثال",tone:"#8A7549"}];
 const DEPTS=[
  {id:"M1",en:"1st Men Football",ar:"الفريق الأول رجال",short:"1st Men",sar:"الأول رجال"},
  {id:"L1",en:"1st Ladies Football",ar:"الفريق الأول سيدات",short:"1st Ladies",sar:"الأول سيدات"},
